@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>日本合辑 · 淡彩和风绘本</title>
+<style>
+/* ========== 变量 ========== */
+:root{
+  --paper:#faf6ef;
+  --ink:#322d29;
+  --ink-soft:#6d655d;
+  --gold:#b89b6a;
+  --red:#c96b5a;
+  --font-title:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+  --font-body:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --c-pink:#efb6bd;
+  --c-rose:#dc8e9c;
+  --c-blue:#a6c6d8;
+  --c-sky:#86b6d0;
+  --c-green:#b6cdb0;
+  --c-mint:#93c3ad;
+  --c-purple:#c6b2da;
+  --c-lilac:#b39bcd;
+  --c-yellow:#edd3a0;
+  --c-apricot:#e8b98e;
+  --c-coral:#e39a80;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--paper);
+  overflow-x:hidden;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ========== 背景 ========== */
+.watercolor-bg{
+  position:fixed;inset:0;z-index:-5;overflow:hidden;
+  background:
+    radial-gradient(circle at 10% 12%, rgba(239,182,189,.72), transparent 40%),
+    radial-gradient(circle at 90% 8%, rgba(134,182,208,.7), transparent 42%),
+    radial-gradient(circle at 14% 84%, rgba(147,195,173,.66), transparent 44%),
+    radial-gradient(circle at 84% 80%, rgba(198,178,218,.7), transparent 42%),
+    radial-gradient(circle at 50% 46%, rgba(237,211,160,.55), transparent 54%),
+    radial-gradient(circle at 70% 30%, rgba(227,154,128,.42), transparent 34%),
+    #faf6ef;
+  animation:bgDrift 18s ease-in-out infinite alternate;
+}
+@keyframes bgDrift{
+  0%{filter:hue-rotate(0deg) saturate(1.08);transform:scale(1);}
+  50%{filter:hue-rotate(7deg) saturate(1.22);transform:scale(1.05) rotate(.4deg);}
+  100%{filter:hue-rotate(-5deg) saturate(1.12);transform:scale(1.03) rotate(-.3deg);}
+}
+
+.paper-texture{
+  position:fixed;inset:0;z-index:-4;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+
+/* 浮动大色块 */
+.wc-shape{
+  position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;z-index:-3;pointer-events:none;
+  animation:floatBlob 13s ease-in-out infinite alternate;
+}
+.wc1{width:340px;height:340px;background:#efb6bd;top:5%;left:-90px;}
+.wc2{width:380px;height:380px;background:#86b6d0;top:12%;right:-110px;animation-delay:2s;}
+.wc3{width:320px;height:320px;background:#b6cdb0;bottom:8%;left:-70px;animation-delay:4s;}
+.wc4{width:360px;height:360px;background:#c6b2da;bottom:0;right:-90px;animation-delay:6s;}
+.wc5{width:240px;height:240px;background:#e8b98e;top:48%;left:44%;opacity:.38;animation-delay:3s;}
+@keyframes floatBlob{
+  from{transform:translate(0,0) scale(1);}
+  to{transform:translate(34px,-26px) scale(1.14);}
+}
+
+#particleCanvas{position:fixed;inset:0;z-index:-2;pointer-events:none;}
+
+.scroll-progress{
+  position:fixed;top:0;left:0;height:4px;width:0;z-index:100;
+  background:linear-gradient(90deg,#efb6bd,#e8b98e,#edd3a0,#b6cdb0,#86b6d0,#c6b2da,#dc8e9c);
+  box-shadow:0 0 12px rgba(201,107,90,.5);
+}
+
+/* ========== 首屏满屏拼贴封面 ========== */
+.hero{
+  position:relative;min-height:100vh;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  padding:70px 20px 100px;text-align:center;
+}
+/* 层叠水彩山形/云朵 */
+.hero-layer{
+  position:absolute;left:-5%;right:-5%;bottom:0;height:56vh;pointer-events:none;z-index:1;
+}
+.hero-layer svg{width:100%;height:100%;display:block;}
+
+/* 旋转弧线 */
+.hero-arc{
+  position:absolute;border-radius:50%;border:28px solid transparent;pointer-events:none;opacity:.5;
+}
+.arc1{width:620px;height:620px;border-color:#efb6bd;top:-220px;left:-180px;animation:spinSlow 30s linear infinite;}
+.arc2{width:520px;height:520px;border-color:#86b6d0;bottom:-200px;right:-160px;animation:spinSlow 38s linear infinite reverse;}
+.arc3{width:360px;height:360px;border-color:#edd3a0;top:12%;right:8%;opacity:.35;animation:spinSlow 44s linear infinite;}
+.arc4{width:300px;height:300px;border-color:#b6cdb0;bottom:14%;left:6%;opacity:.4;animation:spinSlow 26s linear infinite reverse;}
+@keyframes spinSlow{to{transform:rotate(360deg);}}
+
+/* 拼贴小纸片 */
+.hero-paper{
+  position:absolute;border-radius:12px;padding:8px 14px;
+  font-family:var(--font-title);font-size:13px;font-weight:700;letter-spacing:2px;
+  color:#fff;box-shadow:0 10px 24px rgba(90,75,60,.18);
+  z-index:3;pointer-events:none;
+  animation:paperFloat 6s ease-in-out infinite alternate;
+}
+.hp1{top:18%;left:8%;background:linear-gradient(120deg,#efb6bd,#dc8e9c);transform:rotate(-8deg);}
+.hp2{top:24%;right:10%;background:linear-gradient(120deg,#86b6d0,#a6c6d8);transform:rotate(7deg);animation-delay:1s;}
+.hp3{bottom:26%;left:12%;background:linear-gradient(120deg,#b6cdb0,#93c3ad);transform:rotate(5deg);animation-delay:2s;}
+.hp4{bottom:22%;right:14%;background:linear-gradient(120deg,#c6b2da,#b39bcd);transform:rotate(-6deg);animation-delay:3s;}
+.hp5{top:44%;left:16%;background:linear-gradient(120deg,#edd3a0,#e8b98e);transform:rotate(-4deg);animation-delay:1.5s;}
+@keyframes paperFloat{
+  from{translate:0 0;}
+  to{translate:8px -12px;}
+}
+
+/* 主画框 */
+.hero-frame{
+  position:relative;z-index:2;width:min(980px,92vw);
+  padding:58px 40px 66px;border-radius:34px;
+  background:rgba(255,252,246,.56);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1.5px solid rgba(184,155,106,.45);
+  box-shadow:0 36px 90px rgba(120,100,80,.22), inset 0 0 90px rgba(255,255,255,.55);
+  animation:heroFade 1.3s cubic-bezier(.22,.9,.3,1) both;
+}
+@keyframes heroFade{
+  from{opacity:0;transform:translateY(46px) scale(.96);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+.hero-frame::before{
+  content:"";position:absolute;top:18px;left:8%;right:8%;height:8px;border-radius:5px;
+  background:linear-gradient(90deg,#efb6bd,#e8b98e,#edd3a0,#b6cdb0,#86b6d0,#c6b2da);
+  box-shadow:0 4px 14px rgba(184,155,106,.35);
+}
+.hero-frame::after{
+  content:"";position:absolute;bottom:18px;left:8%;right:8%;height:8px;border-radius:5px;
+  background:linear-gradient(90deg,#c6b2da,#86b6d0,#b6cdb0,#edd3a0,#e8b98e,#efb6bd);
+  opacity:.85;
+}
+
+.seal{
+  position:absolute;right:28px;top:34px;width:70px;height:70px;border-radius:16px;
+  border:3px solid var(--red);color:var(--red);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-title);font-size:13px;font-weight:800;letter-spacing:2px;
+  writing-mode:vertical-rl;background:rgba(201,107,90,.08);
+  box-shadow:0 0 0 5px rgba(201,107,90,.1);
+  animation:sealPulse 3s ease-in-out infinite;z-index:3;
+}
+@keyframes sealPulse{
+  0%,100%{transform:rotate(-5deg) scale(1);}
+  50%{transform:rotate(-5deg) scale(1.07);}
+}
+
+.hero-kicker{
+  font-size:13px;letter-spacing:8px;color:var(--ink-soft);margin-bottom:16px;text-transform:uppercase;
+}
+.hero-title{
+  font-family:var(--font-title);
+  font-size:clamp(58px,12vw,126px);font-weight:900;letter-spacing:14px;line-height:1.06;
+  background:linear-gradient(110deg,#dc8e9c 0%,#e8b98e 22%,#edd3a0 42%,#93c3ad 62%,#86b6d0 80%,#b39bcd 100%);
+  background-size:240% auto;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:titleShine 5s linear infinite;
+  filter:drop-shadow(0 10px 20px rgba(184,140,120,.28));
+}
+@keyframes titleShine{to{background-position:240% center;}}
+
+.hero-sub{margin-top:24px;font-size:clamp(16px,2.3vw,22px);letter-spacing:5px;color:#5a544d;font-weight:500;}
+.hero-tags{margin-top:34px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.hero-tag{
+  padding:9px 20px;border-radius:999px;font-size:13px;letter-spacing:2px;font-weight:600;color:#fff;
+  box-shadow:0 10px 22px rgba(120,100,80,.2);transition:transform .3s;
+}
+.hero-tag:nth-child(1){background:linear-gradient(120deg,#efb6bd,#dc8e9c);}
+.hero-tag:nth-child(2){background:linear-gradient(120deg,#a6c6d8,#86b6d0);}
+.hero-tag:nth-child(3){background:linear-gradient(120deg,#b6cdb0,#93c3ad);}
+.hero-tag:nth-child(4){background:linear-gradient(120deg,#c6b2da,#b39bcd);}
+.hero-tag:hover{transform:translateY(-4px) scale(1.05);}
+
+.scroll-hint{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:4;
+  font-size:12px;letter-spacing:3px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.25);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  animation:bounceHint 2s ease-in-out infinite;
+}
+.scroll-hint span{display:block;width:2px;height:36px;border-radius:2px;background:linear-gradient(#fff,transparent);}
+@keyframes bounceHint{
+  0%,100%{transform:translate(-50%,0);}
+  50%{transform:translate(-50%,8px);}
+}
+
+/* ========== 吸顶导航 ========== */
+.sticky-nav{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:center;
+  gap:10px;flex-wrap:wrap;padding:14px 16px;
+  background:rgba(250,246,239,.82);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(184,155,106,.25);
+  transition:box-shadow .3s;
+}
+.sticky-nav.scrolled{box-shadow:0 10px 30px rgba(120,100,80,.14);}
+.nav-pill{
+  padding:10px 24px;border-radius:999px;border:1.5px solid transparent;
+  background:rgba(255,255,255,.65);font-family:var(--font-body);
+  font-size:14px;letter-spacing:2px;font-weight:600;color:var(--ink-soft);
+  cursor:pointer;transition:all .35s cubic-bezier(.22,.9,.3,1);
+}
+.nav-pill:hover{transform:translateY(-2px);color:var(--ink);background:#fff;}
+.nav-pill.active{
+  color:#fff;
+  background:linear-gradient(120deg,#dc8e9c,#e8b98e,#edd3a0,#93c3ad,#86b6d0,#b39bcd);
+  background-size:200% auto;animation:pillFlow 4s linear infinite;
+  box-shadow:0 10px 24px rgba(184,140,120,.35);
+}
+@keyframes pillFlow{to{background-position:200% center;}}
+
+.particle-toggle{
+  padding:8px 16px;border-radius:999px;border:1.5px solid rgba(184,155,106,.45);
+  background:rgba(255,255,255,.7);font-size:12px;color:var(--ink-soft);
+  cursor:pointer;transition:all .3s;letter-spacing:1px;font-weight:600;
+}
+.particle-toggle:hover{background:#fff;transform:translateY(-2px);}
+
+/* ========== 内容区 ========== */
+main{max-width:1280px;margin:0 auto;padding:52px 22px 20px;}
+.section{margin-bottom:84px;scroll-margin-top:92px;}
+
+.section-head{display:flex;align-items:center;gap:18px;margin-bottom:36px;padding-left:4px;flex-wrap:wrap;}
+.section-head h2{
+  font-family:var(--font-title);
+  font-size:clamp(28px,4.5vw,46px);font-weight:900;letter-spacing:5px;color:var(--ink);
+  position:relative;padding:8px 22px;border-radius:16px;
+  background:linear-gradient(120deg,rgba(239,182,189,.4),rgba(237,211,160,.4),rgba(147,195,173,.4),rgba(134,182,208,.4));
+  box-shadow:0 12px 28px rgba(120,100,80,.13);
+}
+.section-dots{display:flex;gap:8px;}
+.section-dots i{width:14px;height:14px;border-radius:50%;display:block;animation:dotBounce 2.2s ease-in-out infinite;}
+.section-dots i:nth-child(1){background:#efb6bd;}
+.section-dots i:nth-child(2){background:#e8b98e;animation-delay:.2s;}
+.section-dots i:nth-child(3){background:#b6cdb0;animation-delay:.4s;}
+.section-dots i:nth-child(4){background:#86b6d0;animation-delay:.6s;}
+.section-dots i:nth-child(5){background:#c6b2da;animation-delay:.8s;}
+@keyframes dotBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+
+.section-count{
+  font-size:13px;color:var(--ink-soft);letter-spacing:2px;
+  padding:5px 14px;border-radius:999px;font-weight:600;
+  background:rgba(255,255,255,.78);border:1.5px solid rgba(184,155,106,.35);
+}
+
+/* ========== 手账卡片 ========== */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:34px;}
+
+.card{
+  position:relative;border-radius:26px;
+  background:rgba(255,252,246,.85);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1.5px solid rgba(184,155,106,.32);
+  box-shadow:0 20px 46px rgba(90,75,60,.16);
+  padding:36px 26px 26px;cursor:pointer;overflow:hidden;
+  transition:transform .5s cubic-bezier(.22,.9,.3,1),box-shadow .5s;
+  transform-style:preserve-3d;will-change:transform;
+  opacity:0;transform:translateY(42px) rotate(var(--rot,0deg));
+}
+.card.in-view{opacity:1;transform:translateY(0) rotate(var(--rot,0deg));}
+.card .tape{
+  position:absolute;top:-2px;left:0;right:0;height:9px;
+  background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));
+  border-radius:26px 26px 0 0;
+}
+.card .tape-sticker{
+  position:absolute;top:14px;left:-14px;width:84px;height:26px;
+  background:var(--c2);opacity:.8;transform:rotate(-14deg);border-radius:4px;
+  box-shadow:0 4px 10px rgba(0,0,0,.08);
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px);
+}
+.card .corner-fold{
+  position:absolute;right:0;bottom:0;width:48px;height:48px;
+  background:linear-gradient(135deg,transparent 50%,rgba(184,155,106,.28) 50%);
+  border-radius:0 0 26px 0;
+}
+.card .num{
+  position:absolute;right:18px;top:28px;font-family:var(--font-title);
+  font-size:66px;font-weight:900;line-height:1;color:var(--c2);opacity:.16;pointer-events:none;
+}
+.card::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.8),transparent 58%);
+  opacity:0;transition:opacity .4s;pointer-events:none;
+}
+.card:hover::before{opacity:1;}
+.card:hover{box-shadow:0 34px 74px rgba(90,75,60,.28);}
+
+/* 邮票边感装饰 */
+.card .stamp{
+  position:absolute;left:18px;top:30px;width:44px;height:44px;
+  border-radius:8px;border:2px dashed rgba(184,155,106,.5);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:var(--c2);opacity:.7;
+  transform:rotate(-8deg);pointer-events:none;
+}
+
+.card-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;position:relative;z-index:2;padding-left:56px;}
+.badge{
+  font-size:11px;letter-spacing:1.5px;font-weight:700;
+  padding:4px 12px;border-radius:999px;
+  background:rgba(255,255,255,.85);
+  border:1.5px solid rgba(184,155,106,.4);
+  color:#8a6f4d;
+}
+.badge.pure{background:rgba(182,205,176,.6);color:#3f6346;border-color:rgba(63,99,70,.35);}
+.badge.group{background:rgba(166,198,216,.6);color:#345a70;border-color:rgba(52,90,112,.35);}
+.badge.diamond{background:rgba(237,211,160,.7);color:#8a6a1f;border-color:rgba(138,106,31,.35);}
+
+.card-title{
+  font-family:var(--font-title);font-size:24px;font-weight:900;
+  letter-spacing:2px;color:var(--ink);margin-bottom:6px;position:relative;z-index:2;
+}
+.card-sub{font-size:13px;color:var(--ink-soft);letter-spacing:1px;margin-bottom:16px;position:relative;z-index:2;}
+.card-points{list-style:none;margin-bottom:18px;position:relative;z-index:2;}
+.card-points li{
+  font-size:13.5px;color:#544e47;padding:6px 0;
+  display:flex;gap:9px;align-items:flex-start;line-height:1.55;
+}
+.card-points li::before{content:"●";font-size:8px;color:var(--c2);margin-top:6px;flex-shrink:0;}
+.card-points .kw{
+  color:#fff;font-weight:700;
+  background:linear-gradient(120deg,var(--c1),var(--c2));
+  padding:2px 8px;border-radius:7px;font-size:11.5px;margin-right:5px;white-space:nowrap;
+  box-shadow:0 3px 8px rgba(120,100,80,.15);
+}
+
+.card-foot{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  padding-top:16px;border-top:1.5px dashed rgba(184,155,106,.45);
+  position:relative;z-index:2;
+}
+.card-date{font-size:12px;color:var(--ink-soft);letter-spacing:1px;line-height:1.5;max-width:58%;}
+.card-price{
+  font-family:var(--font-title);font-size:30px;font-weight:900;
+  background:linear-gradient(120deg,var(--c1),var(--c2));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:1px;filter:drop-shadow(0 3px 6px rgba(120,90,70,.18));
+}
+.card-price small{font-size:12px;font-weight:400;-webkit-text-fill-color:var(--ink-soft);margin-left:2px;}
+
+.card-hover-hint{
+  position:absolute;right:16px;top:16px;font-size:11px;color:var(--gold);letter-spacing:1px;
+  opacity:0;transform:translateX(6px);transition:all .35s;z-index:3;
+  background:rgba(255,255,255,.85);padding:4px 10px;border-radius:999px;
+}
+.card:hover .card-hover-hint{opacity:1;transform:translateX(0);}
+
+/* ========== 水彩波纹转场 ========== */
+.ripple{
+  position:fixed;border-radius:50%;z-index:190;pointer-events:none;
+  background:radial-gradient(circle,rgba(239,182,189,.85),rgba(134,182,208,.75),rgba(198,178,218,.65));
+  transform:translate(-50%,-50%) scale(0);
+  animation:rippleExpand .75s cubic-bezier(.22,.9,.3,1) forwards;
+}
+@keyframes rippleExpand{
+  0%{transform:translate(-50%,-50%) scale(0);opacity:.95;}
+  100%{transform:translate(-50%,-50%) scale(1);opacity:0;}
+}
+
+/* ========== 弹窗 ========== */
+.modal-mask{
+  position:fixed;inset:0;z-index:200;background:rgba(50,45,40,.46);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;transition:opacity .4s;
+}
+.modal-mask.open{opacity:1;pointer-events:auto;}
+.modal{
+  position:relative;width:min(700px,94vw);max-height:88vh;overflow-y:auto;
+  border-radius:30px;
+  background:linear-gradient(160deg,rgba(255,252,246,.98),rgba(250,246,239,.98));
+  border:2px solid rgba(184,155,106,.45);
+  box-shadow:0 46px 120px rgba(60,45,30,.42);
+  padding:42px 36px 36px;
+  transform:scale(.85) translateY(30px);
+  transition:transform .5s cubic-bezier(.22,.9,.3,1);
+  overflow-x:hidden;
+}
+.modal::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:10px;
+  background:linear-gradient(90deg,#efb6bd,#e8b98e,#edd3a0,#b6cdb0,#86b6d0,#c6b2da);
+}
+.modal-mask.open .modal{transform:scale(1) translateY(0);}
+.modal::-webkit-scrollbar{width:6px;}
+.modal::-webkit-scrollbar-thumb{background:rgba(184,155,106,.55);border-radius:3px;}
+
+.modal-close{
+  position:absolute;right:22px;top:24px;width:42px;height:42px;border-radius:50%;
+  border:1.5px solid rgba(184,155,106,.5);background:rgba(255,255,255,.85);
+  color:var(--ink);font-size:18px;cursor:pointer;transition:all .3s;z-index:2;
+}
+.modal-close:hover{background:var(--red);color:#fff;transform:rotate(90deg);}
+
+.modal-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.modal-title{
+  font-family:var(--font-title);font-size:33px;font-weight:900;letter-spacing:2px;margin-bottom:8px;
+  background:linear-gradient(120deg,#322d29,#8a5a4a,#b89b6a);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.modal-sub{font-size:14px;color:var(--ink-soft);letter-spacing:1px;margin-bottom:20px;}
+.modal-section-title{
+  font-family:var(--font-title);font-size:16px;font-weight:800;letter-spacing:2px;
+  color:var(--red);margin:22px 0 12px;padding-left:12px;border-left:4px solid var(--red);
+}
+.modal-points{list-style:none;}
+.modal-points li{
+  font-size:14px;color:#544e47;padding:8px 0;
+  display:flex;gap:10px;align-items:flex-start;
+  border-bottom:1px dashed rgba(184,155,106,.3);
+}
+.modal-points li::before{content:"✦";font-size:12px;color:#86b6d0;margin-top:2px;}
+
+.modal-foot{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:26px;padding-top:18px;
+  border-top:1.5px solid rgba(184,155,106,.4);
+  flex-wrap:wrap;gap:12px;
+}
+.modal-date{font-size:13px;color:var(--ink-soft);letter-spacing:1px;}
+.modal-price{
+  font-family:var(--font-title);font-size:36px;font-weight:900;
+  background:linear-gradient(120deg,#dc8e9c,#e8b98e,#86b6d0);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.modal-price small{font-size:13px;font-weight:400;-webkit-text-fill-color:var(--ink-soft);}
+
+/* ========== 底部 ========== */
+footer{
+  position:relative;margin-top:64px;padding:80px 20px 56px;text-align:center;overflow:hidden;
+  background:linear-gradient(180deg,transparent,rgba(239,182,189,.24),rgba(134,182,208,.26),rgba(198,178,218,.24));
+}
+footer::before{
+  content:"";position:absolute;top:0;left:10%;right:10%;height:7px;border-radius:4px;
+  background:linear-gradient(90deg,#efb6bd,#e8b98e,#edd3a0,#b6cdb0,#86b6d0,#c6b2da);
+}
+.footer-seal{
+  width:66px;height:66px;margin:0 auto 24px;border-radius:16px;
+  border:3px solid var(--red);color:var(--red);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-title);font-size:13px;font-weight:800;
+  writing-mode:vertical-rl;letter-spacing:2px;background:rgba(201,107,90,.08);
+  transform:rotate(-5deg);
+}
+.footer-title{font-family:var(--font-title);font-size:30px;font-weight:900;letter-spacing:5px;margin-bottom:10px;}
+.footer-desc{font-size:13px;color:var(--ink-soft);letter-spacing:2px;margin-bottom:34px;}
+.footer-cta{
+  display:inline-flex;align-items:center;gap:10px;padding:17px 48px;border-radius:999px;
+  background:linear-gradient(120deg,#dc8e9c,#e8b98e,#edd3a0,#93c3ad,#86b6d0,#b39bcd);
+  background-size:220% auto;animation:pillFlow 5s linear infinite;
+  color:#fff;text-decoration:none;font-size:15px;letter-spacing:3px;font-weight:700;
+  box-shadow:0 20px 44px rgba(184,130,100,.44);
+  transition:all .35s cubic-bezier(.22,.9,.3,1);
+}
+.footer-cta:hover{transform:translateY(-5px) scale(1.04);box-shadow:0 28px 58px rgba(184,130,100,.58);}
+.footer-cta span{transition:transform .3s;}
+.footer-cta:hover span{transform:translateX(6px);}
+
+.back-top{
+  position:fixed;right:24px;bottom:24px;z-index:80;width:52px;height:52px;border-radius:50%;
+  border:1.5px solid rgba(184,155,106,.5);background:rgba(255,252,246,.9);
+  backdrop-filter:blur(8px);color:var(--ink);font-size:19px;cursor:pointer;
+  box-shadow:0 14px 30px rgba(120,100,80,.24);opacity:0;pointer-events:none;transition:all .4s;
+}
+.back-top.show{opacity:1;pointer-events:auto;}
+.back-top:hover{background:linear-gradient(120deg,#dc8e9c,#86b6d0);color:#fff;transform:translateY(-4px);}
+.footer-copy{margin-top:38px;font-size:12px;color:var(--ink-soft);letter-spacing:1px;}
+
+/* 响应式 */
+@media(max-width:640px){
+  .hero-frame{padding:44px 20px 50px;}
+  .seal{width:54px;height:54px;font-size:11px;right:14px;top:18px;}
+  .hero-title{letter-spacing:6px;}
+  .hero-paper{display:none;}
+  .card-grid{grid-template-columns:1fr;}
+  .modal{padding:32px 20px 28px;}
+  .modal-title{font-size:26px;}
+  .sticky-nav{padding:10px;gap:6px;}
+  .nav-pill{padding:8px 15px;font-size:13px;}
+  .arc1,.arc2{width:360px;height:360px;border-width:18px;}
+}
+</style>
+</head>
+<body>
+
+<!-- 背景层 -->
+<div class="watercolor-bg"></div>
+<div class="paper-texture"></div>
+<div class="wc-shape wc1"></div>
+<div class="wc-shape wc2"></div>
+<div class="wc-shape wc3"></div>
+<div class="wc-shape wc4"></div>
+<div class="wc-shape wc5"></div>
+<canvas id="particleCanvas"></canvas>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- 首屏拼贴封面 -->
+<header class="hero">
+  <div class="hero-arc arc1"></div>
+  <div class="hero-arc arc2"></div>
+  <div class="hero-arc arc3"></div>
+  <div class="hero-arc arc4"></div>
+
+  <div class="hero-paper hp1">本州 · 双古都</div>
+  <div class="hero-paper hp2">白川乡 · 合掌村</div>
+  <div class="hero-paper hp3">北海道 · 雪国</div>
+  <div class="hero-paper hp4">温泉 · 一泊二食</div>
+  <div class="hero-paper hp5">冬季限定</div>
+
+  <div class="hero-frame">
+    <div class="seal">冬限定</div>
+    <div class="hero-kicker">WINTER JAPAN COLLECTION</div>
+    <h1 class="hero-title">日本合辑</h1>
+    <p class="hero-sub">冬季限定 · 淡彩和风之旅</p>
+    <div class="hero-tags">
+      <span class="hero-tag">本州双古都</span>
+      <span class="hero-tag">白川乡秘境</span>
+      <span class="hero-tag">北海道雪国</span>
+      <span class="hero-tag">纯玩 · 跟团</span>
+    </div>
+  </div>
+
+  <!-- 层叠淡彩雪原/山形 -->
+  <div class="hero-layer">
+    <svg viewBox="0 0 1440 520" preserveAspectRatio="none">
+      <path d="M0,300 C180,220 300,260 460,300 C620,340 760,250 920,290 C1080,330 1240,260 1440,300 L1440,520 L0,520 Z" fill="#c6b2da" opacity=".45"/>
+      <path d="M0,360 C200,300 340,330 520,360 C700,390 860,320 1040,350 C1200,380 1320,330 1440,350 L1440,520 L0,520 Z" fill="#86b6d0" opacity=".45"/>
+      <path d="M0,410 C220,360 380,390 580,410 C780,430 940,380 1120,400 C1280,420 1380,390 1440,400 L1440,520 L0,520 Z" fill="#b6cdb0" opacity=".55"/>
+      <path d="M0,460 C260,420 440,440 660,460 C880,480 1040,440 1220,455 C1340,465 1400,455 1440,460 L1440,520 L0,520 Z" fill="#efb6bd" opacity=".65"/>
+    </svg>
+  </div>
+
+  <div class="scroll-hint">向下滚动<span></span></div>
+</header>
+
+<!-- 吸顶导航 -->
+<nav class="sticky-nav" id="stickyNav">
+  <button class="nav-pill active" data-target="d6">6天跟团合集</button>
+  <button class="nav-pill" data-target="d7">7天跟团合集</button>
+  <button class="nav-pill" data-target="hokkaido">北海道合集</button>
+  <button class="particle-toggle" id="particleToggle">❄ 粒子开</button>
+</nav>
+
+<main>
+  <section class="section" id="d6">
+    <div class="section-head">
+      <h2>6天跟团合集</h2>
+      <div class="section-dots"><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="section-count">5 条行程</span>
+    </div>
+    <div class="card-grid" id="grid-d6"></div>
+  </section>
+
+  <section class="section" id="d7">
+    <div class="section-head">
+      <h2>7天跟团合集</h2>
+      <div class="section-dots"><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="section-count">3 条行程</span>
+    </div>
+    <div class="card-grid" id="grid-d7"></div>
+  </section>
+
+  <section class="section" id="hokkaido">
+    <div class="section-head">
+      <h2>北海道合集</h2>
+      <div class="section-dots"><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="section-count">2 条行程</span>
+    </div>
+    <div class="card-grid" id="grid-hokkaido"></div>
+  </section>
+</main>
+
+<!-- 弹窗 -->
+<div class="modal-mask" id="modalMask">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<!-- 底部 -->
+<footer>
+  <div class="footer-seal">和风冬旅</div>
+  <div class="footer-title">日本合辑 · 冬季限定</div>
+  <div class="footer-desc">淡彩雪境 · 古都温泉 · 秘境白川乡</div>
+  <a class="footer-cta" href="https://example.com/japan-tour" target="_blank" rel="noopener">
+    查看全部行程 / 咨询报名 <span>→</span>
+  </a>
+  <div class="footer-copy">© 2025 日本合辑 · 期末作业展示 · 多彩淡彩和风绘本风</div>
+</footer>
+
+<button class="back-top" id="backTop">↑</button>
+
+<script>
+/* ========== 数据 ========== */
+const tours = [
+  {cat:"d6", title:"轻奢日本", sub:"本州双古都三温泉6日",
+   badges:[{t:"全跟团",c:"group"},{t:"4钻",c:"diamond"}],
+   points:[
+     {kw:"经典行程",txt:"富士山忍野八海 / 雷门浅草寺 / 大阪城公园"},
+     {kw:"优质住宿",txt:"全程4钻酒店 + 升级二晚温泉酒店"}
+   ],
+   date:"2026年11月-2027年3月 每月2-4班", price:"4999",
+   colors:["#efb6bd","#a6c6d8","#edd3a0"], rot:"-1.2deg"},
+  {cat:"d6", title:"臻粹·白川乡", sub:"日本双古都北陆深度6日游",
+   badges:[{t:"全跟团",c:"group"},{t:"5钻",c:"diamond"}],
+   points:[
+     {kw:"北陆深度",txt:"米其林三星景点白川乡合掌村 / 江户史迹高山阵屋"},
+     {kw:"优质住宿",txt:"4晚4-5钻酒店 + 升级一晚日式温泉酒店"},
+     {kw:"美食臻享",txt:"鳗鱼饭 / 涮涮锅 / 温泉餐"}
+   ],
+   date:"限定 12月13日", price:"5999",
+   colors:["#c6b2da","#edd3a0","#efb6bd"], rot:"1deg"},
+  {cat:"d6", title:"蟹道乐", sub:"本州餐餐全含双古都6日游",
+   badges:[{t:"纯玩",c:"pure"},{t:"全跟团",c:"group"},{t:"4钻",c:"diamond"}],
+   points:[
+     {kw:"日式美食",txt:"5早5正餐餐全含 / 蟹料理黑毛和牛御膳"},
+     {kw:"优质住宿",txt:"升级2晚五钻住宿+三晚温泉酒店"},
+     {kw:"特色景点",txt:"京都岚山金阁寺 / 伏见稻荷大社 / 抹茶体验"}
+   ],
+   date:"2026年11月-2027年3月 每月3班", price:"5999",
+   colors:["#b6cdb0","#efb6bd","#a6c6d8"], rot:"-0.8deg"},
+  {cat:"d6", title:"双城自由行", sub:"本州双古都半自助纯玩6日游",
+   badges:[{t:"纯玩",c:"pure"},{t:"4钻",c:"diamond"}],
+   points:[
+     {kw:"优质住宿",txt:"2晚心斋桥·难波+梅田附近酒店"},
+     {kw:"玩法升级",txt:"东京&大阪玩法三选一，自由活动"},
+     {kw:"日式美食",txt:"鳗鱼饭+黑毛和牛御膳+温泉餐"}
+   ],
+   date:"2026年11月-2027年3月 每周1-2班", price:"5999",
+   colors:["#86b6d0","#e8b98e","#c6b2da"], rot:"1.4deg"},
+  {cat:"d6", title:"至臻和牛", sub:"本州双古都全景纯玩6日游",
+   badges:[{t:"纯玩",c:"pure"},{t:"4钻",c:"diamond"}],
+   points:[
+     {kw:"优质住宿",txt:"甄选品牌酒店：希尔顿/皇冠全日空等"},
+     {kw:"大阪玩法3选1",txt:"乐园免费接送 / 免费1日游 / 全日自由"},
+     {kw:"海陆空",txt:"山中湖游船 / 秘境岚山 / 东京新宿都厅"},
+     {kw:"日式美食",txt:"神户和牛(指定神户牛) · 牛乃匠 · 日式鳗鱼饭 · 日式长脚蟹涮锅"}
+   ],
+   date:"2026年11月-2027年3月 每月3班", price:"6999",
+   colors:["#e39a80","#edd3a0","#b6cdb0"], rot:"-1.5deg"},
+
+  {cat:"d7", title:"饕餮盛宴", sub:"本州餐餐全含双古都三温泉7日游",
+   badges:[{t:"纯玩",c:"pure"},{t:"全跟团",c:"group"},{t:"4钻",c:"diamond"}],
+   points:[
+     {kw:"春节限定",txt:"河口湖天鹅号游船+抹茶冰淇淋"},
+     {kw:"酒店升级",txt:"升级5晚5钻酒店 / 保证1晚温泉酒店"},
+     {kw:"饕餮全含",txt:"6早10正 指定升级蟹道乐博多和牛套餐"}
+   ],
+   date:"2月6日 2月13日", price:"8999",
+   colors:["#edd3a0","#c6b2da","#e39a80"], rot:"1.2deg"},
+  {cat:"d7", title:"双城双自由PLUS", sub:"本州双古都半自助纯玩7日游",
+   badges:[{t:"纯玩",c:"pure"},{t:"4钻",c:"diamond"}],
+   points:[
+     {kw:"冬季限定",txt:"富士山双湖体验：河口湖+山中湖"},
+     {kw:"欢迎晚宴",txt:"星野Buffet Dining 海鲜自助"},
+     {kw:"日式美食",txt:"寿喜锅 / 鳗鱼饭 / 神户指定和牛铁板烧 / 蟹道乐"},
+     {kw:"优质住宿",txt:"东京&大阪市区四钻酒店 + 一晚日式温泉酒店"}
+   ],
+   date:"1月24日 2月4日 2月6日", price:"9999",
+   colors:["#a6c6d8","#b6cdb0","#efb6bd"], rot:"-1deg"},
+  {cat:"d7", title:"至臻本州", sub:"本州北陆双古都半自助纯玩7日 · 18人精致小团",
+   badges:[{t:"纯玩",c:"pure"},{t:"5钻",c:"diamond"}],
+   points:[
+     {kw:"北陆深度",txt:"米其林三星景点白川乡合掌村 / 江户史迹高山阵屋 / 《你的名字》同款飞驒"},
+     {kw:"DIY私属",txt:"大阪1日FREE自由活动"},
+     {kw:"至臻住宿",txt:"4晚5钻东京+大阪酒店 / 1晚温泉酒店"},
+     {kw:"至臻美食",txt:"寿喜锅·飞驒牛肉/富士山海鲜锅/日式料理/鳗鱼饭"}
+   ],
+   date:"1月24日 2月4日 2月6日", price:"11499",
+   colors:["#c6b2da","#e39a80","#86b6d0"], rot:"0.8deg"},
+
+  {cat:"hokkaido", title:"纵贯北海道", sub:"北海道南北全景轻奢6日",
+   badges:[{t:"全跟团",c:"group"},{t:"5钻",c:"diamond"}],
+   points:[
+     {kw:"冬季限定",txt:"打卡米其林三星函馆百万夜景 / 小樽运河 / 八幡坂"},
+     {kw:"特别安排",txt:"旭川动物园企鹅巡游"},
+     {kw:"优质住宿",txt:"全程温泉酒店 / 升级四晚5钻"},
+     {kw:"特色美食",txt:"5早4正餐含指定:小樽/函馆/温泉料理 / 蟹脚/旭川特色拉面/北海道石狩锅"}
+   ],
+   date:"2026年11月-2027年3月 每月3-4班", price:"8999",
+   colors:["#b6cdb0","#86b6d0","#edd3a0"], rot:"-1.3deg"},
+  {cat:"hokkaido", title:"星野奇缘【顶奢】", sub:"至臻北海道TOMA MU冬日秘境温泉6日 · 18人高奢纯玩小团",
+   badges:[{t:"纯玩",c:"pure"},{t:"5钻",c:"diamond"}],
+   points:[
+     {kw:"冬季限定",txt:"爱丝冰城&雾冰平台"},
+     {kw:"精彩三晚",txt:"星野度假村全天自由尽享特色冰雪体验"},
+     {kw:"独家景点",txt:"支笏湖·冰涛祭(蓝色冰雕奇景限定)"},
+     {kw:"至臻美食",txt:"三文鱼亲子饭+石狩锅/海鲜锅/温泉料理"}
+   ],
+   date:"2026年1月-2027年2月 每月1班", price:"18999",
+   colors:["#edd3a0","#c6b2da","#efb6bd"], rot:"1.5deg"}
+];
+
+/* ========== 渲染 ========== */
+const gridMap = {
+  d6: document.getElementById("grid-d6"),
+  d7: document.getElementById("grid-d7"),
+  hokkaido: document.getElementById("grid-hokkaido")
+};
+const icons = ["❄","🌸","🍁","⛩","🏔","♨","🍣","🚂","🌊","✨","🗾","🐧"];
+
+tours.forEach((t, idx) => {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.style.setProperty("--c1", t.colors[0]);
+  card.style.setProperty("--c2", t.colors[1]);
+  card.style.setProperty("--c3", t.colors[2]);
+  card.style.setProperty("--rot", t.rot || "0deg");
+
+  card.innerHTML = `
+    <div class="tape"></div>
+    <div class="tape-sticker"></div>
+    <div class="corner-fold"></div>
+    <div class="num">${String(idx+1).padStart(2,"0")}</div>
+    <div class="stamp">${icons[idx % icons.length]}</div>
+    <div class="card-hover-hint">点击查看详情 →</div>
+    <div class="card-badges">
+      ${t.badges.map(b => `<span class="badge ${b.c}">${b.t}</span>`).join("")}
+    </div>
+    <h3 class="card-title">${t.title}</h3>
+    <p class="card-sub">${t.sub}</p>
+    <ul class="card-points">
+      ${t.points.slice(0,3).map(p => `<li><span><span class="kw">${p.kw}</span>${p.txt}</span></li>`).join("")}
+    </ul>
+    <div class="card-foot">
+      <div class="card-date">${t.date}</div>
+      <div class="card-price">¥${t.price}<small>起/人</small></div>
+    </div>
+  `;
+
+  card.addEventListener("click", e => {
+    // 水彩波纹从点击处扩散
+    const ripple = document.createElement("div");
+    ripple.className = "ripple";
+    const size = Math.max(window.innerWidth, window.innerHeight) * 2.2;
+    ripple.style.width = ripple.style.height = size + "px";
+    ripple.style.left = e.clientX + "px";
+    ripple.style.top = e.clientY + "px";
+    document.body.appendChild(ripple);
+    setTimeout(() => openModal(t), 180);
+    setTimeout(() => ripple.remove(), 800);
+  });
+
+  card.addEventListener("mousemove", e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    card.style.transform = `perspective(900px) rotateX(${(0.5-y)*8}deg) rotateY(${(x-0.5)*10}deg) translateY(-7px) rotate(${t.rot})`;
+    card.style.setProperty("--mx", `${x*100}%`);
+    card.style.setProperty("--my", `${y*100}%`);
+  });
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = `rotate(${t.rot})`;
+  });
+
+  gridMap[t.cat].appendChild(card);
+});
+
+/* 入场动画 */
+const io = new IntersectionObserver(entries => {
+  entries.forEach((en, i) => {
+    if(en.isIntersecting){
+      en.target.style.transitionDelay = `${(i%4)*0.08}s`;
+      en.target.classList.add("in-view");
+      io.unobserve(en.target);
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll(".card").forEach(c => io.observe(c));
+
+/* ========== 弹窗 ========== */
+const modalMask = document.getElementById("modalMask");
+const modalContent = document.getElementById("modalContent");
+
+function openModal(t){
+  modalContent.innerHTML = `
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-badges">
+      ${t.badges.map(b => `<span class="badge ${b.c}">${b.t}</span>`).join("")}
+    </div>
+    <h3 class="modal-title">${t.title}</h3>
+    <p class="modal-sub">${t.sub}</p>
+    <div class="modal-section-title">行程亮点</div>
+    <ul class="modal-points">
+      ${t.points.map(p => `<li><span><strong>${p.kw}：</strong>${p.txt}</span></li>`).join("")}
+    </ul>
+    <div class="modal-foot">
+      <div class="modal-date">📅 ${t.date}</div>
+      <div class="modal-price">¥${t.price}<small> 起/人</small></div>
+    </div>
+    <div style="margin-top:20px;text-align:center;">
+      <a href="https://example.com/japan-tour" target="_blank" rel="noopener"
+         style="display:inline-block;padding:12px 34px;border-radius:999px;background:linear-gradient(120deg,#dc8e9c,#e8b98e,#edd3a0,#93c3ad,#86b6d0,#b39bcd);background-size:200% auto;color:#fff;text-decoration:none;font-size:13px;letter-spacing:2px;font-weight:600;box-shadow:0 12px 26px rgba(184,130,100,.35);">
+        查看全部行程 / 咨询报名 →
+      </a>
+    </div>
+  `;
+  modalMask.classList.add("open");
+  document.body.style.overflow = "hidden";
+  document.getElementById("modalClose").addEventListener("click", closeModal);
+}
+function closeModal(){
+  modalMask.classList.remove("open");
+  document.body.style.overflow = "";
+}
+modalMask.addEventListener("click", e => { if(e.target === modalMask) closeModal(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeModal(); });
+
+/* ========== 导航/滚动 ========== */
+const navPills = document.querySelectorAll(".nav-pill");
+const sections = ["d6","d7","hokkaido"].map(id => document.getElementById(id));
+const scrollProgress = document.getElementById("scrollProgress");
+const backTop = document.getElementById("backTop");
+const stickyNav = document.getElementById("stickyNav");
+
+navPills.forEach(pill => {
+  pill.addEventListener("click", () => {
+    const target = document.getElementById(pill.dataset.target);
+    if(target) target.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+});
+
+window.addEventListener("scroll", () => {
+  const st = window.scrollY;
+  const dh = document.documentElement.scrollHeight - window.innerHeight;
+  scrollProgress.style.width = `${(st/dh)*100}%`;
+  backTop.classList.toggle("show", st > 500);
+  stickyNav.classList.toggle("scrolled", st > 40);
+
+  let current = "d6";
+  sections.forEach(sec => {
+    if(sec && sec.getBoundingClientRect().top <= 150) current = sec.id;
+  });
+  navPills.forEach(p => p.classList.toggle("active", p.dataset.target === current));
+});
+
+backTop.addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
+
+/* ========== 粒子 ========== */
+const canvas = document.getElementById("particleCanvas");
+const ctx = canvas.getContext("2d");
+let particles = [], particleOn = true, W, H;
+
+function resizeCanvas(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+const palette = ["#efb6bd","#a6c6d8","#b6cdb0","#c6b2da","#edd3a0","#e8b98e","#ffffff","#e39a80"];
+
+function createParticle(){
+  return {
+    x: Math.random()*W, y: Math.random()*H - H,
+    r: Math.random()*4.5 + 1.5,
+    speedY: Math.random()*0.9 + 0.4,
+    speedX: Math.random()*0.7 - 0.35,
+    color: palette[Math.floor(Math.random()*palette.length)],
+    alpha: Math.random()*0.6 + 0.3,
+    rot: Math.random()*Math.PI*2,
+    rotSpeed: (Math.random()-0.5)*0.03,
+    shape: Math.random() > 0.45 ? "snow" : (Math.random() > 0.5 ? "petal" : "dot")
+  };
+}
+function initParticles(){
+  particles = [];
+  const count = Math.min(110, Math.floor(W/14));
+  for(let i=0;i<count;i++) particles.push(createParticle());
+}
+initParticles();
+window.addEventListener("resize", initParticles);
+
+function drawParticle(p){
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  ctx.rotate(p.rot);
+  ctx.globalAlpha = p.alpha;
+  ctx.fillStyle = p.color;
+  if(p.shape === "snow"){ ctx.beginPath(); ctx.arc(0,0,p.r,0,Math.PI*2); ctx.fill(); }
+  else if(p.shape === "petal"){ ctx.beginPath(); ctx.ellipse(0,0,p.r*1.4,p.r*0.7,0,0,Math.PI*2); ctx.fill(); }
+  else { ctx.beginPath(); ctx.arc(0,0,p.r*0.6,0,Math.PI*2); ctx.fill(); }
+  ctx.restore();
+}
+function animateParticles(){
+  ctx.clearRect(0,0,W,H);
+  if(particleOn){
+    particles.forEach(p => {
+      p.y += p.speedY;
+      p.x += p.speedX + Math.sin(p.y*0.01)*0.4;
+      p.rot += p.rotSpeed;
+      if(p.y > H + 20 || p.x < -20 || p.x > W + 20) Object.assign(p, createParticle(), {y:-20});
+      drawParticle(p);
+    });
+  }
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+const particleToggle = document.getElementById("particleToggle");
+particleToggle.addEventListener("click", () => {
+  particleOn = !particleOn;
+  particleToggle.textContent = particleOn ? "❄ 粒子开" : "❄ 粒子关";
+});
+</script>
+</body>
+</html>
